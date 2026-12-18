@@ -134,6 +134,28 @@
     .community-body { padding: 4px 20px 20px; }
     .community-body[hidden] { display: none; }
     ul.positions { margin: 12px 0 0; padding-left: 20px; color: #e5e7eb; line-height: 1.7; }
+
+    .hero { position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40%;
+      background: conic-gradient(from 0deg, transparent, rgba(220,38,38,.18), transparent, rgba(245,158,11,.14), transparent);
+      animation: spin 14s linear infinite; pointer-events: none;
+    }
+    .hero > * { position: relative; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:24px; }
+    .chip { padding:7px 13px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); font-size:14px; font-weight:650; color:#e5e7eb; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:20px; }
+    .tile { padding:22px; border:1px solid rgba(255,255,255,.12); border-radius:20px; background:rgba(255,255,255,.04); }
+    .tile .icon { font-size:28px; line-height:1; }
+    .tile h3 { margin:12px 0 6px; font-size:19px; }
+    .tile p { margin:0; color:#d1d5db; line-height:1.55; }
+    .facts { margin:14px 0 0; padding-left:20px; color:#e5e7eb; line-height:1.8; }
+    .quicklinks { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+    .quicklinks button { appearance:none; border:1px solid rgba(248,113,113,.55); background:rgba(220,38,38,.16); color:#fff; padding:11px 18px; border-radius:999px; font:inherit; font-weight:700; cursor:pointer; }
+    .quicklinks button:hover { background:rgba(220,38,38,.3); }
+    .section-title { margin-top:20px; }
     footer { text-align: center; color: #9ca3af; padding: 0 20px 36px; font-size: 14px; }
   </style>
 </head>
@@ -149,12 +171,39 @@
 
   <main>
     <section id="tab-home">
-      <div class="card">
+      <div class="card hero">
         <span class="badge">Volunteer Firefighter</span>
         <h1>M. Bravo</h1>
         <p class="role">Sr. Volunteer Firefighter</p>
         <p class="age">18 Years Old</p>
         <div class="rule" aria-hidden="true"></div>
+        <div class="chips">
+          <span class="chip">🚒 Fire Service</span>
+          <span class="chip">🎮 FiveM</span>
+          <span class="chip">🧱 Roblox Roleplay</span>
+          <span class="chip">🛡️ Patch Collector</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="tile"><div class="icon">🚒</div><h3>Fire Service</h3><p>Sr. Volunteer Firefighter — service, teamwork, and showing up when it counts.</p></div>
+        <div class="tile"><div class="icon">🎮</div><h3>Roleplay Communities</h3><p>Active across FiveM and Roblox, including ERLC and Maple County.</p></div>
+        <div class="tile"><div class="icon">🛡️</div><h3>Patch Collection</h3><p>Collects law enforcement and public safety shoulder patches, especially state police patches.</p></div>
+        <div class="tile"><div class="icon">📸</div><h3>Community Pages</h3><p>Helps run a police roleplay community page — stories and joint-agency posts are the specialty.</p></div>
+      </div>
+
+      <div class="panel section-title">
+        <h2>Fun Facts</h2>
+        <ul class="facts">
+          <li>State police patches are the crown jewels of the collection.</li>
+          <li>Roleplay runs on two platforms: FiveM and Roblox.</li>
+          <li>ERLC and Maple County are the Roblox stomping grounds.</li>
+          <li>Story-driven posts beat plain patrol photos, every time.</li>
+        </ul>
+        <div class="quicklinks">
+          <button type="button" data-goto="gallery">See the Gallery</button>
+          <button type="button" data-goto="positions">Former Positions</button>
+        </div>
       </div>
     </section>
 
@@ -230,6 +279,7 @@
       if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
     }
     tabs.forEach((btn) => btn.addEventListener("click", () => showTab(btn.dataset.tab)));
+    document.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => showTab(btn.dataset.goto)));
     const initial = location.hash.replace("#", "");
     if (["home", "gallery", "positions"].includes(initial)) showTab(initial);
 
