@@ -4,26 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>M. Bravo — Sr. Volunteer Firefighter</title>
-  <meta name="description" content="M. Bravo, 18 years old, Sr. Volunteer Firefighter.">
+  <meta name="description" content="M. Bravo, 18 years old, Sr. Volunteer Firefighter. Gallery and former roleplay community positions.">
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
         radial-gradient(900px 500px at 50% -10%, rgba(220, 38, 38, .35), transparent 60%),
         linear-gradient(180deg, #111827, #030712);
       color: #f9fafb;
     }
-    main {
-      width: min(680px, 100%);
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 4vw, 40px);
+      background: rgba(3, 7, 18, .82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .brand { font-weight: 800; letter-spacing: .02em; font-size: 18px; white-space: nowrap; }
+    .brand span { color: #f87171; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    nav button, .subtab, .dropdown-toggle {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      color: #e5e7eb;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    nav button:hover, .subtab:hover, .dropdown-toggle:hover { background: rgba(255,255,255,.12); }
+    nav button.active, .subtab.active {
+      background: linear-gradient(90deg, #dc2626, #b91c1c);
+      border-color: rgba(248,113,113,.7);
+      color: #fff;
+    }
+    main { width: min(920px, 100%); margin: 0 auto; padding: clamp(24px, 5vw, 56px) 20px 72px; }
+    section[hidden] { display: none; }
+    .card {
       text-align: center;
-      padding: 56px 32px;
+      padding: clamp(36px, 7vw, 64px) clamp(20px, 5vw, 48px);
       border: 1px solid rgba(255,255,255,.12);
       border-radius: 24px;
       background: rgba(255,255,255,.04);
@@ -40,39 +71,187 @@
       letter-spacing: .14em;
       text-transform: uppercase;
     }
-    h1 {
-      margin: 22px 0 8px;
-      font-size: clamp(48px, 10vw, 84px);
-      line-height: 1;
-      letter-spacing: -.03em;
+    h1 { margin: 22px 0 8px; font-size: clamp(48px, 10vw, 84px); line-height: 1; letter-spacing: -.03em; }
+    h2 { margin: 0 0 10px; font-size: clamp(32px, 6vw, 48px); letter-spacing: -.02em; }
+    h3 { margin: 0; font-size: 22px; }
+    .role { margin: 0; font-size: clamp(20px, 4vw, 28px); font-weight: 650; color: #fecaca; }
+    .age, .muted { color: #d1d5db; }
+    .age { margin: 18px 0 0; font-size: 18px; }
+    .rule { width: 72px; height: 4px; margin: 30px auto 0; border-radius: 999px; background: linear-gradient(90deg, #dc2626, #f59e0b); }
+    .panel {
+      padding: clamp(24px, 5vw, 40px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
     }
-    .role {
-      margin: 0;
-      font-size: clamp(20px, 4vw, 28px);
-      font-weight: 650;
-      color: #fecaca;
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
     }
-    .age {
-      margin: 18px 0 0;
-      font-size: 18px;
+    .gallery-grid figure { margin: 0; }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      display: block;
+    }
+    .gallery-grid figcaption { margin-top: 8px; color: #d1d5db; font-size: 14px; }
+    .empty {
+      margin-top: 24px;
+      padding: 44px 20px;
+      text-align: center;
+      border: 1px dashed rgba(255,255,255,.25);
+      border-radius: 18px;
       color: #d1d5db;
     }
-    .rule {
-      width: 72px;
-      height: 4px;
-      margin: 30px auto 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #dc2626, #f59e0b);
+    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
+    .community {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: rgba(0,0,0,.22);
+      margin-top: 14px;
+      overflow: hidden;
     }
+    .dropdown-toggle {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 0;
+      border-radius: 0;
+      background: rgba(255,255,255,.05);
+      padding: 18px 20px;
+      font-size: 18px;
+      text-align: left;
+    }
+    .dropdown-toggle .chev { transition: transform .2s ease; color: #fca5a5; }
+    .dropdown-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .community-body { padding: 4px 20px 20px; }
+    .community-body[hidden] { display: none; }
+    ul.positions { margin: 12px 0 0; padding-left: 20px; color: #e5e7eb; line-height: 1.7; }
+    footer { text-align: center; color: #9ca3af; padding: 0 20px 36px; font-size: 14px; }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand">M. <span>Bravo</span></div>
+    <nav aria-label="Site">
+      <button type="button" data-tab="home" class="active">Home</button>
+      <button type="button" data-tab="gallery">Gallery</button>
+      <button type="button" data-tab="positions">Former Positions</button>
+    </nav>
+  </header>
+
   <main>
-    <span class="badge">Volunteer Firefighter</span>
-    <h1>M. Bravo</h1>
-    <p class="role">Sr. Volunteer Firefighter</p>
-    <p class="age">18 Years Old</p>
-    <div class="rule" aria-hidden="true"></div>
+    <section id="tab-home">
+      <div class="card">
+        <span class="badge">Volunteer Firefighter</span>
+        <h1>M. Bravo</h1>
+        <p class="role">Sr. Volunteer Firefighter</p>
+        <p class="age">18 Years Old</p>
+        <div class="rule" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="tab-gallery" hidden>
+      <div class="panel">
+        <h2>Gallery</h2>
+        <p class="muted">Pictures of M. Bravo.</p>
+        <!-- Add photos here: copy a figure block inside .gallery-grid and point img src at the photo file. -->
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="empty" id="gallery-empty">Photos coming soon.</div>
+      </div>
+    </section>
+
+    <section id="tab-positions" hidden>
+      <div class="panel">
+        <h2>Former Positions</h2>
+        <p class="muted">Former positions in roleplay communities.</p>
+
+        <div class="subtabs" role="tablist" aria-label="Platform">
+          <button type="button" class="subtab active" data-platform="fivem">FiveM</button>
+          <button type="button" class="subtab" data-platform="roblox">Roblox</button>
+        </div>
+
+        <div id="platform-fivem">
+          <div class="community">
+            <div class="community-body" style="padding-top:20px">
+              <h3>FiveM</h3>
+              <ul class="positions">
+                <li>Positions coming soon.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="platform-roblox" hidden>
+          <div class="community">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" data-dropdown="erlc">
+              <span>ERLC — Emergency Response: Liberty County</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="community-body" id="dropdown-erlc" hidden>
+              <ul class="positions">
+                <li>Positions coming soon.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="community">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" data-dropdown="maple-county">
+              <span>Maple County</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="community-body" id="dropdown-maple-county" hidden>
+              <ul class="positions">
+                <li>Positions coming soon.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>M. Bravo — Sr. Volunteer Firefighter</footer>
+
+  <script>
+    const tabs = document.querySelectorAll("[data-tab]");
+    function showTab(name) {
+      tabs.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
+      ["home", "gallery", "positions"].forEach((id) => {
+        document.getElementById("tab-" + id).hidden = id !== name;
+      });
+      if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    }
+    tabs.forEach((btn) => btn.addEventListener("click", () => showTab(btn.dataset.tab)));
+    const initial = location.hash.replace("#", "");
+    if (["home", "gallery", "positions"].includes(initial)) showTab(initial);
+
+    const subtabs = document.querySelectorAll("[data-platform]");
+    subtabs.forEach((btn) => btn.addEventListener("click", () => {
+      subtabs.forEach((b) => b.classList.toggle("active", b === btn));
+      document.getElementById("platform-fivem").hidden = btn.dataset.platform !== "fivem";
+      document.getElementById("platform-roblox").hidden = btn.dataset.platform !== "roblox";
+    }));
+
+    document.querySelectorAll("[data-dropdown]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const body = document.getElementById("dropdown-" + btn.dataset.dropdown);
+        const open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!open));
+        body.hidden = open;
+      });
+    });
+
+    if (document.querySelectorAll("#gallery-grid figure").length > 0) {
+      document.getElementById("gallery-empty").hidden = true;
+    }
+  </script>
 </body>
 </html>
